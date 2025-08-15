@@ -21,8 +21,9 @@ async function getSchedules() {
 
 async function saveSchedules(schedules) {
   await browser.storage.local.set({ schedules });
-  // Nudge the background worker to reschedule immediately
+  // Nudge background to reschedule immediately (ignore if worker is asleep)
   await browser.runtime.sendMessage({ type: "reschedule" }).catch(() => {});
+  return schedules; // <-- hand back the in-memory list we just saved
 }
 
 function validateUrl(u) {
@@ -171,14 +172,18 @@ form.addEventListener("submit", async (e) => {
     });
   }
 
-  await saveSchedules(schedules);
+  const next = await saveSchedules(schedules);  // write → message
+
+  // Update the UI *now* using what we already have in memory
+  renderList(next);
 
   // Reset form
   idInput.value = "";
   formTitle.textContent = "Add Schedule";
   form.reset();
 
-  await refresh();
+  // (Optional) pull-from-storage refresh, harmless but not necessary right now. 
+  // await refresh();
 });
 
 resetBtn.addEventListener("click", () => {
@@ -188,3 +193,14 @@ resetBtn.addEventListener("click", () => {
 });
 
 document.addEventListener("DOMContentLoaded", refresh);
+
+// Keep the list in sync if anything else updates schedules (other windows, etc.)
+browser.storage.onChanged.addListener((changes, areaName) => {
+  if (areaName !== "local" || !changes.schedules) return;
+  const latest = changes.schedules.newValue || [];
+  try {
+    renderList(latest);
+  } catch (e) {
+    console.error("Render after storage change failed:", e);
+  }
+});
