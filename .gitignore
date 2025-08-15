@@ -1,0 +1,10 @@
+# OS / editor junk
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# build artifacts (if you zip releases or use web-ext)
+*.zip
+web-ext-artifacts/
+dist/

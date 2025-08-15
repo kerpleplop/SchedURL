@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Sound Schedule</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <h1>Sound Schedule</h1>
+  </header>
+
+  <section class="form">
+    <h2 id="form-title">Add Schedule</h2>
+    <form id="schedule-form">
+      <input type="hidden" id="sched-id" />
+      <div class="field">
+        <label for="label">Label (optional)</label>
+        <input id="label" type="text" placeholder="e.g., Calm Radio" />
+      </div>
+      <div class="field">
+        <label for="url">URL</label>
+        <input id="url" type="url" required placeholder="https://example.com/stream" />
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="open">Open (24h)</label>
+          <input id="open" type="time" required step="60" />
+        </div>
+        <div class="field">
+          <label for="close">Close (optional)</label>
+          <input id="close" type="time" step="60" />
+        </div>
+      </div>
+      <div class="actions">
+        <button id="save" type="submit">Save</button>
+        <button id="reset" type="button" class="secondary">Reset</button>
+      </div>
+    </form>
+  </section>
+
+  <section>
+    <h2>Schedules</h2>
+    <div id="list"></div>
+  </section>
+
+  <footer>
+    <small>Opens tabs in the background at the scheduled time. Closing is optional.</small>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

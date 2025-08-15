@@ -1,0 +1,190 @@
+// Sound Schedule — popup logic
+
+/** @typedef {import("./background").Schedule} Schedule */
+// (The typedef above is just for editors; not required at runtime.)
+
+const el = (sel) => document.querySelector(sel);
+const listEl = el("#list");
+const form = el("#schedule-form");
+const idInput = el("#sched-id");
+const labelInput = el("#label");
+const urlInput = el("#url");
+const openInput = el("#open");
+const closeInput = el("#close");
+const formTitle = el("#form-title");
+const resetBtn = el("#reset");
+
+async function getSchedules() {
+  const { schedules } = await browser.storage.local.get({ schedules: [] });
+  return Array.isArray(schedules) ? schedules : [];
+}
+
+async function saveSchedules(schedules) {
+  await browser.storage.local.set({ schedules });
+  // Nudge the background worker to reschedule immediately
+  await browser.runtime.sendMessage({ type: "reschedule" }).catch(() => {});
+}
+
+function validateUrl(u) {
+  try {
+    const parsed = new URL(u);
+    return parsed.protocol === "http:" || parsed.protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
+function byId(id) {
+  return (x) => x.id === id;
+}
+
+function renderList(schedules) {
+  listEl.innerHTML = "";
+
+  if (!schedules.length) {
+    const empty = document.createElement("div");
+    empty.className = "sub";
+    empty.style.opacity = "0.8";
+    empty.textContent = "No schedules yet. Add one above.";
+    listEl.appendChild(empty);
+    return;
+  }
+
+  for (const s of schedules) {
+    const item = document.createElement("div");
+    item.className = "item";
+
+    const meta = document.createElement("div");
+    meta.className = "meta";
+
+    const title = document.createElement("div");
+    title.className = "title";
+    title.textContent = s.label?.trim() || new URL(s.url).hostname;
+    meta.appendChild(title);
+
+    const sub = document.createElement("div");
+    sub.className = "sub";
+    const times = `Open ${s.openHHMM}${s.closeHHMM ? ` · Close ${s.closeHHMM}` : ""}`;
+    sub.textContent = `${s.url} · ${times}`;
+    meta.appendChild(sub);
+
+    const controls = document.createElement("div");
+    controls.className = "controls";
+
+    const badge = document.createElement("span");
+    badge.className = "badge";
+    badge.textContent = s.enabled ? "Enabled" : "Disabled";
+    badge.style.opacity = s.enabled ? "1" : "0.6";
+    controls.appendChild(badge);
+
+    const toggleBtn = document.createElement("button");
+    toggleBtn.textContent = s.enabled ? "Disable" : "Enable";
+    toggleBtn.addEventListener("click", async () => {
+      const list = await getSchedules();
+      const idx = list.findIndex(byId(s.id));
+      if (idx >= 0) {
+        list[idx].enabled = !list[idx].enabled;
+        await saveSchedules(list);
+        await refresh();
+      }
+    });
+    controls.appendChild(toggleBtn);
+
+    const editBtn = document.createElement("button");
+    editBtn.textContent = "Edit";
+    editBtn.addEventListener("click", () => {
+      idInput.value = s.id;
+      labelInput.value = s.label || "";
+      urlInput.value = s.url;
+      openInput.value = s.openHHMM;
+      closeInput.value = s.closeHHMM || "";
+      formTitle.textContent = "Edit Schedule";
+      urlInput.focus();
+    });
+    controls.appendChild(editBtn);
+
+    const delBtn = document.createElement("button");
+    delBtn.textContent = "Delete";
+    delBtn.addEventListener("click", async () => {
+      if (!confirm("Delete this schedule?")) return;
+      const list = await getSchedules();
+      const next = list.filter((x) => x.id !== s.id);
+      await saveSchedules(next);
+      await refresh();
+    });
+    controls.appendChild(delBtn);
+
+    item.appendChild(meta);
+    item.appendChild(controls);
+    listEl.appendChild(item);
+  }
+}
+
+async function refresh() {
+  const schedules = await getSchedules();
+  renderList(schedules);
+}
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const url = urlInput.value.trim();
+  const label = labelInput.value.trim();
+  const openHHMM = (openInput.value || "").trim();
+  const closeHHMM = (closeInput.value || "").trim();
+  const editingId = idInput.value || null;
+
+  if (!validateUrl(url)) {
+    alert("Please enter a valid http(s) URL.");
+    return;
+  }
+  if (!/^\d{2}:\d{2}$/.test(openHHMM)) {
+    alert("Please set a valid open time (HH:MM).");
+    return;
+  }
+  if (closeHHMM && !/^\d{2}:\d{2}$/.test(closeHHMM)) {
+    alert("Close time must be HH:MM or left blank.");
+    return;
+  }
+
+  const schedules = await getSchedules();
+
+  if (editingId) {
+    // update
+    const i = schedules.findIndex(byId(editingId));
+    if (i >= 0) {
+      schedules[i].label = label || undefined;
+      schedules[i].url = url;
+      schedules[i].openHHMM = openHHMM;
+      schedules[i].closeHHMM = closeHHMM || undefined;
+      // Keep enabled state as-is
+    }
+  } else {
+    // add
+    const id = crypto.randomUUID();
+    schedules.push({
+      id,
+      label: label || undefined,
+      url,
+      openHHMM,
+      closeHHMM: closeHHMM || undefined,
+      enabled: true
+    });
+  }
+
+  await saveSchedules(schedules);
+
+  // Reset form
+  idInput.value = "";
+  formTitle.textContent = "Add Schedule";
+  form.reset();
+
+  await refresh();
+});
+
+resetBtn.addEventListener("click", () => {
+  idInput.value = "";
+  formTitle.textContent = "Add Schedule";
+  form.reset();
+});
+
+document.addEventListener("DOMContentLoaded", refresh);
