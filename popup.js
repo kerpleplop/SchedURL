@@ -187,9 +187,8 @@ form.addEventListener("submit", async (e) => {
 });
 
 resetBtn.addEventListener("click", () => {
-  idInput.value = "";
+  idInput.value = "";   
   formTitle.textContent = "Add Schedule";
-  form.reset();
 });
 
 document.addEventListener("DOMContentLoaded", refresh);
