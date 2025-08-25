@@ -112,7 +112,7 @@ browser.alarms.onAlarm.addListener(async (alarm) => {
 
     if (isOpen) {
       // Create the tab (background, non-active to avoid stealing focus)
-      const tab = await browser.tabs.create({ url: entry.url, active: false });
+      const tab = await browser.tabs.create({ url: entry.url, active: true });
       const map = await getOpenTabsMap();
       map[id] = tab.id;
       await setOpenTabsMap(map);
