@@ -11,7 +11,7 @@ Open (and optionally close) specific URLs on a daily schedule.
 
 
 ## How it works
-background.js stores schedules in browser.storage.local and manages browser.alarms.
+background.js stores schedules in browser.storage.local and manages browser.alarms. There you have it! 
 
 #### When an alarm fires:
 - Open: creates a background tab for the schedule’s URL and remembers the tab ID.
