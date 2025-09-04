@@ -6,7 +6,7 @@ Open (and optionally close) specific URLs on a daily schedule.
 - Optional daily close time that closes the tab opened by that schedule.
 - Multiple schedules can fire at the same time without conflict.
 - Enable/disable, edit, or delete schedules from the extension popup.
-- Tabs open active (as apposed to in the background) so that they are able to auto-play audio. 
+- Tabs open active (as apposed to in the background) so that they are able to auto-play audio. Otherwise, audio will not automatically play until the tab is made active (clicked on). 
 - DST-safe: alarms are recomputed for the next local wall-clock time after each fire (no 24h drift).
 
 
