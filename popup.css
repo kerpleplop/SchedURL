@@ -9,8 +9,16 @@ body {
   min-width: 360px;
 }
 
+header { 
+  background: linear-gradient(90deg, #000000, #0c46e8);
+  padding: 10px 12px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
 header h1 {
   margin: 0 0 8px;
+  color#fff
   font-size: 18px;
 }
 
