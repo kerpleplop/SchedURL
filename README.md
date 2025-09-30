@@ -19,4 +19,4 @@ background.js stores schedules in browser.storage.local and manages browser.alar
 - A tabs.onRemoved listener cleans up stale tab IDs if you close a tab manually.
 - The popup files (popup.html & popup.js) lets you add, edit, toggle, and delete schedules and shows the live list.
 
-#### fin
+#### fin ~
