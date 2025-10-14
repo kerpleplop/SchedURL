@@ -1,6 +1,6 @@
 # Sound Schedule
 
-Open (and optionally close) specific URLs on a daily schedule. 
+ Open (and optionally close) specific URLs on a daily schedule.
 
 ## Features
 - Add a URL + daily open time (24-hour format).
