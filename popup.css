@@ -108,6 +108,14 @@ button.secondary {
 .item .meta .title {
   font-weight: 600;
   font-size: 13px;
+  cursor: pointer;
+  text-decoration: underline transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.item .meta .title:hover {
+  text-decoration-color: currentColor;
 }
 
 .item .meta .sub {
