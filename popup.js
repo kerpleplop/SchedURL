@@ -96,6 +96,15 @@ function renderList(schedules) {
     const title = document.createElement("div");
     title.className = "title";
     title.textContent = s.label?.trim() || new URL(s.url).hostname;
+    title.title = "Click to open this URL now";
+    title.addEventListener("click", async () => {
+      try {
+        await browser.tabs.create({ url: s.url, active: true });
+      } catch (err) {
+        console.error("Failed to open tab immediately:", err);
+        alert("Could not open the URL right now. See console for details.");
+      }
+    });
     meta.appendChild(title);
 
     const sub = document.createElement("div");
