@@ -13,6 +13,41 @@ const openInput = el("#open");
 const closeInput = el("#close");
 const formTitle = el("#form-title");
 const resetBtn = el("#reset");
+const openStandaloneBtn = el("#open-standalone");
+
+const params = new URLSearchParams(window.location.search);
+const isStandalone = params.get("standalone") === "1";
+
+async function openStandaloneWindow() {
+  const popupUrl = browser.runtime.getURL("popup.html?standalone=1");
+  const features = "popup=yes,width=420,height=640";
+  let opened = false;
+  if (browser.windows?.create) {
+    try {
+      await browser.windows.create({
+        url: popupUrl,
+        type: "popup",
+        width: 420,
+        height: 640
+      });
+      opened = true;
+    } catch (err) {
+      console.warn("browser.windows.create failed; falling back to window.open", err);
+    }
+  }
+  if (!opened) {
+    window.open(popupUrl, "_blank", features);
+  }
+  window.close();
+}
+
+if (openStandaloneBtn) {
+  if (isStandalone) {
+    openStandaloneBtn.remove();
+  } else {
+    openStandaloneBtn.addEventListener("click", openStandaloneWindow);
+  }
+}
 
 async function getSchedules() {
   const { schedules } = await browser.storage.local.get({ schedules: [] });
