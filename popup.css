@@ -10,10 +10,9 @@ body {
 }
 
 header { 
-  background: linear-gradient(90deg, #000000, #0c46e8);
-  padding: 10px 12px;
+  background: linear-gradient(90deg, #1f1f2a, #4056a0);
+  padding: 12px 16px;
   border-radius: 12px;
-  margin-bottom: 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
