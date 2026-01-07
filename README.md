@@ -1,5 +1,6 @@
 # Sound Schedule
-Open (and optionally close) specific URLs on a daily schedule. 
+
+ Open (and optionally close) specific URLs on a daily schedule.
 
 ## Features
 - Add a URL + daily open time (24-hour format).
@@ -18,3 +19,5 @@ background.js stores schedules in browser.storage.local and manages browser.alar
 - Close (if configured): tries to close that remembered tab ID. If the user already closed it, the code just cleans up the mapping.
 - A tabs.onRemoved listener cleans up stale tab IDs if you close a tab manually.
 - The popup files (popup.html & popup.js) lets you add, edit, toggle, and delete schedules and shows the live list.
+
+#### fin ~

@@ -21,9 +21,8 @@ async function getSchedules() {
 
 async function saveSchedules(schedules) {
   await browser.storage.local.set({ schedules });
-  // Nudge background to reschedule immediately (ignore if worker is asleep)
   await browser.runtime.sendMessage({ type: "reschedule" }).catch(() => {});
-  return schedules; // <-- hand back the in-memory list we just saved
+  return schedules;
 }
 
 function validateUrl(u) {
