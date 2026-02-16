@@ -1,5 +1,5 @@
-# Default: every change needs a review from Minion-001
+# Default:
 * @kerpleplop
 
-# Make the CODEOWNERS file itself owned by you, so only your review counts if it’s changed
+# CODEOWNERS owner
 /.github/CODEOWNERS @kerpleplop
