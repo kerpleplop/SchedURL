@@ -1,4 +1,4 @@
-// Sound Schedule — popup logic
+// SchedURL - popup logic
 
 /** @typedef {import("./background").Schedule} Schedule */
 // (The typedef above is just for editors; not required at runtime.)

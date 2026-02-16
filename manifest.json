@@ -1,11 +1,11 @@
 {
   "manifest_version": 3,
-  "name": "Sound Schedule",
+  "name": "SchedURL",
   "version": "1.0.0",
   "description": "Open (and optionally close) specific URLs on a daily schedule.",
   "permissions": ["alarms", "tabs", "storage"],
   "action": {
-    "default_title": "Sound Schedule",
+    "default_title": "SchedURL",
     "default_popup": "popup.html"
   },
   "background": {

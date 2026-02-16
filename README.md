@@ -1,4 +1,4 @@
-# Sound Schedule
+# SchedURL
 Open (and optionally close) specific URLs on a daily schedule. 
 
 ## Features
