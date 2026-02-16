@@ -1,4 +1,4 @@
-// Sound Schedule — background service worker (MV3)
+// SchedURL - background service worker (MV3)
 
 // Storage keys:
 // - "schedules": Schedule[] (see type below)
