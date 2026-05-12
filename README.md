@@ -20,4 +20,4 @@ background.js stores schedules in browser.storage.local and manages browser.alar
 - The popup files (popup.html & popup.js) lets you add, edit, toggle, and delete schedules and shows the live list.
 
 
-New additions...
+New additions...suggested change.
