@@ -61,9 +61,9 @@ github-status:
 
 # `coverage` lets you configure code coverage reports.
 # https://docs.reviewable.io/repositories.html#code-coverage
-coverage:
+# coverage:
   # `url` allows you to specify a template for code coverage reports.
-  url: https://example.com/coverage
+  # url: https://example.com/coverage
   # `headers` allows specifying custom headers to include when sending requests fetching
   # code coverage reports. As this is mostly useful for authorizing access in private repos,
   # the header values can be encrypted via https://reviewable.io/encrypt.
